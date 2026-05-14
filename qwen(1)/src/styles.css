@@ -1,0 +1,66 @@
+/* TailwindCSS v4 - Concept Theme Tokens for Luxury Fine Dining */
+
+@import "tailwindcss";
+
+/* Custom Properties / Design Tokens */
+@theme inline {
+  /* Colors - Brand Palette */
+  --color-charcoal: #0B0B0A;
+  --color-porcelain: #F5EFE6;
+  --color-champagne: #B08D57;
+  --color-champagne-light: #C9A96A;
+  --color-champagne-dark: #8F7244;
+  
+  /* Typography - Arabic First */
+  --font-arabic: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', system-ui, sans-serif;
+  --font-english: 'Cormorant Garamond', Georgia, serif;
+  
+  /* Spacing Scale */
+  --spacing-section: clamp(3rem, 8vw, 6rem);
+  --spacing-card: clamp(1.5rem, 4vw, 2.5rem);
+  
+  /* Border Radius */
+  --radius-card: 6px;
+  --radius-pill: 9999px;
+  
+  /* Motion Tokens */
+  --duration-slow: 600ms;
+  --duration-medium: 400ms;
+  --duration-fast: 200ms;
+  --easing-elegant: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Base Styles */
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-arabic);
+  background-color: var(--color-porcelain);
+  color: var(--color-charcoal);
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
+/* English Text Override */
+.en-text {
+  font-family: var(--font-english);
+  direction: ltr;
+}
+
+/* Focus States */
+*:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
